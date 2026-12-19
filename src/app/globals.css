@@ -1,26 +1,403 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==========================================================================
+   Cyberpunk portfolio: design tokens
+   Tailwind v4 turns every variable in @theme into utilities, for example
+   --color-neon becomes bg-neon, text-neon, border-neon/40 and so on.
+   ========================================================================== */
+
+/* Palette ------------------------------------------------------------------
+   Two accent colours drive the whole look. Pick a palette with data-theme
+   on <html> (see layout.tsx): "neon-night" (default), "acid" or "toxic". */
+:root,
+[data-theme="neon-night"] {
+  --neon: #00f0ff; /* primary: lines, links, icons, highlights */
+  --hot: #ff2a6d; /* accent: buttons, section numbers, timeline markers */
 }
 
+[data-theme="acid"] {
+  --neon: #f5f000;
+  --hot: #00e1ff;
+}
+
+[data-theme="toxic"] {
+  --neon: #39ff88;
+  --hot: #b46bff;
+}
+
+/* Tokens that read the palette are "inline", so a data-theme on any
+   element re-colours everything inside it. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-neon: var(--neon);
+  --color-hot: var(--hot);
+
+  /* Fonts come from next/font in layout.tsx */
+  --font-sans: var(--font-chakra), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-chakra), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Glows: shadow-glow-neon, shadow-glow-hot */
+  --shadow-glow-neon: 0 0 14px 2px color-mix(in oklab, var(--neon) 60%, transparent);
+  --shadow-glow-hot: 0 0 14px color-mix(in oklab, var(--hot) 60%, transparent);
+
+  /* text-shadow-chroma: the colour split on your name
+     text-shadow-halo: the neon-sign glow on the contact heading */
+  --text-shadow-chroma:
+    -3px 0 color-mix(in oklab, var(--hot) 75%, transparent),
+    3px 0 color-mix(in oklab, var(--neon) 70%, transparent);
+  --text-shadow-halo:
+    0 0 24px color-mix(in oklab, var(--hot) 50%, transparent),
+    0 0 3px color-mix(in oklab, var(--hot) 50%, transparent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* Surfaces */
+  --color-void: #07070d; /* page background */
+  --color-panel: #0d0d18; /* cards */
+  --color-panel-deep: #0a0a14; /* terminal, contact panel */
+  --color-raised: #12121f; /* skill tags */
+  --color-raised-hover: #1a1a2c;
+
+  /* Lines and borders */
+  --color-line: #1c1b2e; /* section borders, header and footer rules */
+  --color-line-soft: #1f1e33; /* dividers inside cards */
+  --color-line-strong: #26243a; /* section-header rules, screenshot frames */
+  --color-edge: #2a2840; /* card borders */
+  --color-edge-strong: #2f2d48; /* tag borders */
+  --color-edge-hover: #5d5a85;
+  --color-dim: #3a3854; /* inactive dots */
+
+  /* Text: every one passes 4.5:1 on void and panel */
+  --color-ink: #f4f2fc; /* headings */
+  --color-fg: #e6e4ef; /* default text */
+  --color-soft: #d6d4e4; /* mono text, tags */
+  --color-body: #c9c7d8; /* paragraphs */
+  --color-muted: #9592ad; /* captions, labels, dates */
+
+  /* Type scale: text-hero, text-display, ... (size and line height together) */
+  --text-hero: clamp(3rem, 7vw, 6.25rem); /* your name, 48 to 100px */
+  --text-hero--line-height: 0.95;
+  --text-cta: clamp(2.5rem, 6vw, 5rem); /* contact heading, 40 to 80px */
+  --text-cta--line-height: 0.98;
+  --text-display: clamp(2.375rem, 4.6vw, 4rem); /* section titles, 38 to 64px */
+  --text-display--line-height: 1;
+  --text-feature: 2.5rem; /* featured project title, 40px */
+  --text-feature--line-height: 1.05;
+  --text-role: 1.75rem; /* job titles, 28px */
+  --text-role--line-height: 1.2;
+  --text-title: 1.625rem; /* card titles, 26px */
+  --text-title--line-height: 1.15;
+  --text-lead: 1.5rem; /* about-me intro, 24px */
+  --text-lead--line-height: 1.5;
+  --text-intro: 1.3125rem; /* hero tagline, 21px */
+  --text-intro--line-height: 1.55;
+  --text-copy: 1.0625rem; /* body text, 17px */
+  --text-copy--line-height: 1.55;
+  --text-label: 0.8125rem; /* mono labels, nav, tags, 13px */
+  --text-label--line-height: 1.5;
+  --text-micro: 0.75rem; /* small mono labels, 12px */
+  --text-micro--line-height: 1.5;
+  --text-nano: 0.6875rem; /* badges, 11px */
+  --text-nano--line-height: 1.5;
+
+  /* Letter spacing for the mono labels */
+  --tracking-hud: 0.22em; /* "01 // PROFILE" */
+  --tracking-label: 0.16em; /* buttons, badges */
+  --tracking-nav: 0.14em; /* nav, project links */
+  --tracking-mono: 0.08em; /* dates, stack lines */
+
+  /* Layout: max-w-site, px-gutter, py-section */
+  --container-site: 75rem; /* 1200px column */
+  --spacing-gutter: 2rem; /* 32px side padding */
+  --spacing-section: 6.5rem; /* 104px above and below each section */
+
+  /* Cut corners: chamfer-sm, chamfer-card, ... */
+  --chamfer-xs: 9px; /* logo mark */
+  --chamfer-sm: 10px; /* small button */
+  --chamfer-md: 12px; /* button */
+  --chamfer-card: 18px; /* skill and project cards */
+  --chamfer-frame: 20px; /* terminal */
+  --chamfer-lg: 22px; /* portrait frame */
+  --chamfer-xl: 26px; /* featured project */
+  --chamfer-2xl: 30px; /* contact panel */
+
+  /* Motion: animate-boot, animate-scan, ... */
+  --ease-snap: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-boot: boot 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-boot-glitch:
+    boot 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s backwards,
+    glitch 5s steps(1, end) 1.8s infinite;
+  --animate-type: type 1.6s steps(40, end) 0.9s backwards;
+  --animate-power-on: power-on 1.2s linear 0.5s backwards;
+  --animate-scan: scan 4.5s linear 1.8s infinite;
+  --animate-grid: grid-scroll 3s linear infinite;
+  --animate-blink: blink 1.1s steps(1, end) infinite;
+  --animate-signal: signal 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-packet: packet 5s linear infinite;
+  --animate-node: node-pulse 2.4s ease-in-out infinite;
+  --animate-flicker: flicker 7s linear 1s infinite;
+  --animate-shine: shine 0.75s ease;
+
+  @keyframes boot {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes glitch {
+    0%,
+    89%,
+    100% {
+      transform: none;
+    }
+    90% {
+      transform: translate(-3px, 1px) skewX(-6deg);
+    }
+    92% {
+      transform: translate(3px, -1px) skewX(4deg);
+    }
+    94% {
+      transform: translate(-1px, 2px);
+    }
+    96% {
+      transform: translate(2px, 0) skewX(-2deg);
+    }
+  }
+  @keyframes type {
+    from {
+      max-width: 0;
+    }
+    to {
+      max-width: 40ch;
+    }
+  }
+  @keyframes power-on {
+    0% {
+      opacity: 0;
+    }
+    8% {
+      opacity: 0.8;
+    }
+    12% {
+      opacity: 0.1;
+    }
+    22% {
+      opacity: 1;
+    }
+    27% {
+      opacity: 0.35;
+    }
+    36%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes scan {
+    0% {
+      top: 0;
+      opacity: 0;
+    }
+    10%,
+    88% {
+      opacity: 0.8;
+    }
+    100% {
+      top: calc(100% - 2px);
+      opacity: 0;
+    }
+  }
+  @keyframes grid-scroll {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 0 56px;
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes signal {
+    0% {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    80%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+  @keyframes packet {
+    from {
+      left: -6rem;
+    }
+    to {
+      left: 100%;
+    }
+  }
+  @keyframes node-pulse {
+    50% {
+      scale: 1.45;
+    }
+  }
+  @keyframes flicker {
+    0%,
+    17%,
+    21%,
+    61%,
+    65%,
+    100% {
+      opacity: 1;
+    }
+    19%,
+    63% {
+      opacity: 0.55;
+    }
+  }
+  @keyframes shine {
+    from {
+      left: -70%;
+    }
+    to {
+      left: 130%;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom utilities -------------------------------------------------------- */
+
+/* Cut corners (top-right and bottom-left): chamfer-card, chamfer-md, chamfer-[14px] */
+@utility chamfer-* {
+  --cut: --value(--chamfer-*, [length]);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+}
+
+/* Stagger entrances: animate-boot anim-delay-200 */
+@utility anim-delay-* {
+  animation-delay: calc(--value(integer) * 1ms);
+}
+
+/* Slide up and fade in while scrolling into view.
+   Browsers without scroll-driven animations just show the element. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+/* CRT scanlines, laid over the whole page in layout.tsx */
+@utility scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgb(255 255 255 / 0.028) 0px,
+    rgb(255 255 255 / 0.028) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* The perspective grid under the hero (pair with animate-grid) */
+@utility grid-floor {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--neon) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--neon) 40%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(500px) rotateX(55deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, black 0%, black 20%, transparent 80%);
+}
+
+/* The faint flat grid behind the contact panel */
+@utility grid-fine {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--neon) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--neon) 7%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Nav links: an underline sweeps in on hover */
+@utility link-sweep {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 9px;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.3s ease;
+  }
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+  70%,
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Base ---------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-void font-sans text-copy text-fg antialiased;
+  }
+  ::selection {
+    background-color: var(--hot);
+    color: var(--color-void);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+}
+
+/* Motion off: for visitors who ask their device for less motion,
+   and site-wide when <html data-motion="off">. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
 }
