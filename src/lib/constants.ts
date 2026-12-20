@@ -1,3 +1,7 @@
+export const LOOKING_FOR_WORK = false
+
+export const SECTIONS = ['about', 'skills', 'experience', 'projects']
+
 export const NAME = 'Jack Hotchkiss'
 
 export const SHORT_PERSONAL_DESCRIPTION = ''
