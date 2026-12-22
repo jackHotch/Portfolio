@@ -1,4 +1,4 @@
-export const LOOKING_FOR_WORK = false
+export const LOOKING_FOR_WORK = true
 
 export const SECTIONS = ['about', 'skills', 'experience', 'projects']
 

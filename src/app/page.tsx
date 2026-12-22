@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button'
 import Header from '@/components/header'
+import Hero from '@/components/hero'
 
 export default function Home() {
   return (
@@ -14,9 +15,7 @@ export default function Home() {
         {/* hero content */}
 
         <div className='wrap pt-32 pb-72'>
-          ...name, tagline, buttons, photo card...
-          <Button>Primary</Button>
-          <Button variant='secondary'>Secondary</Button>
+          <Hero />
         </div>
       </section>
       <div aria-hidden className='scanlines pointer-events-none fixed inset-0 z-50' />
