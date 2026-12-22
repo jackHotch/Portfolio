@@ -21,8 +21,8 @@ const Header = () => {
           <ul className='flex list-none gap-8'>
             {SECTIONS.map((sectionName, key) => {
               return (
-                <a href={`#${sectionName}`}>
-                  <li key={key} className='space-x-2'>
+                <a key={key} href={`#${sectionName}`}>
+                  <li className='space-x-2'>
                     <span className='text-hot text-label'>{formatheaderCount(key)}</span>
                     <span className='uppercase text-label'>{sectionName}</span>
                   </li>

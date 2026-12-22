@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import Link from 'next/link'
 import type { ComponentProps } from 'react'
 
 type Variant = 'primary' | 'secondary'
@@ -25,10 +26,15 @@ const variants: Record<Variant, string> = {
     'text-neon hover:bg-neon/10',
 }
 
-export const Button = ({ variant = 'primary', type = 'button', children, className, ...props }: ButtonProps) => {
-  return (
-    <button type={type} className={cn(base, shine, variants[variant], className)} {...props}>
-      {children}
-    </button>
-  )
-}
+export const buttonStyles = (variant: Variant = 'primary', className?: string) =>
+  cn(base, shine, variants[variant], className)
+
+export const Button = ({ variant = 'primary', type = 'button', className, ...props }: ButtonProps) => (
+  <button type={type} className={buttonStyles(variant, className)} {...props} />
+)
+
+type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: Variant }
+
+export const ButtonLink = ({ variant = 'primary', className, ...props }: ButtonLinkProps) => (
+  <Link className={buttonStyles(variant, className)} {...props} />
+)
